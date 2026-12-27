@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "录下语音回复，由你的 Mac 转成文字";
+"NSSpeechRecognitionUsageDescription" = "Mac 不能转写时，用 Apple 语音识别把录音转成文字";

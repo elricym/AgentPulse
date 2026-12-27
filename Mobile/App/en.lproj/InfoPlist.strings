@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "Records a spoken reply for your Mac to turn into text.";
+"NSSpeechRecognitionUsageDescription" = "Turns the recording into text when your Mac cannot.";

@@ -1,0 +1,46 @@
+name: Pulse
+options:
+  deploymentTarget:
+    iOS: '26.0'
+settings:
+  SWIFT_VERSION: '5.0'
+  ARCHS: arm64
+  GENERATE_INFOPLIST_FILE: YES
+  DEVELOPMENT_TEAM: "${PULSE_TEAM_ID}"
+  CODE_SIGN_STYLE: Automatic
+  MARKETING_VERSION: 1.0.0
+  CURRENT_PROJECT_VERSION: 1
+targets:
+  Pulse:
+    type: application
+    platform: iOS
+    sources: [App, ../Sources/AgentPulse/Shared]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: "${PULSE_BUNDLE_ID}"
+      TARGETED_DEVICE_FAMILY: 1
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      INFOPLIST_KEY_CFBundleDisplayName: Agent Pulse
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      INFOPLIST_KEY_NSMicrophoneUsageDescription: 录下语音回复，由你的 Mac 转成文字
+      INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Mac 不能转写时，用 Apple 语音识别把录音转成文字
+      SWIFT_OBJC_BRIDGING_HEADER: App/Bridge.h
+      OTHER_LDFLAGS: $(SRCROOT)/Network/build/$(PLATFORM_NAME)/libPulse.a -framework Security -framework CoreFoundation -framework SystemConfiguration -framework Network -lresolv
+  PulseUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: "${PULSE_BUNDLE_ID}.tests"
+    dependencies:
+      - target: Pulse
+schemes:
+  Pulse:
+    build:
+      targets:
+        Pulse: all
+    test:
+      targets: [PulseUITests]
+      environmentVariables:
+        PULSE_LAB_URL: $(PULSE_LAB_URL)
+        PULSE_LAB_EXPECTED: $(PULSE_LAB_EXPECTED)

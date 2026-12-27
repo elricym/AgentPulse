@@ -1,0 +1,5 @@
+Network/build/
+Network/pulsed
+*.xcodeproj/
+DerivedData/
+*.xcresult/
