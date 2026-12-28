@@ -4,6 +4,10 @@
 
 Monitor coding agents from the Mac notch, reply in place, and handle decisions from your iPhone.
 
+![Agent Pulse 从 Mac 刘海展开，暂缓第一条提问，回复第二条并查看送达回执](docs/media/agent-pulse.gif)
+
+*演示使用虚构会话。第一条留待稍后处理，第二条回复「先修好让我看」。回执确认消息已送达，任务结果由原会话报告。*
+
 [移动端安装与验收](Mobile/README.md) · [更新日志](docs/changelogs/README.md) · [决策记录](DECISIONS.md)
 
 [数据与隐私](PRIVACY.md) · [安全反馈](SECURITY.md) · [MIT 许可](LICENSE) · [第三方组件](THIRD_PARTY_NOTICES.md)
